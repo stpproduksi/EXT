@@ -904,7 +904,10 @@ function stokRenderGrand(){
 function stokRenderList(){
   var list=$('stkList');
   if(!STOK_DATA || !STOK_DATA.groups.length){ list.innerHTML='<div style="color:#5B6472;font-size:13px">Tidak ada data stok.</div>'; return; }
-  list.innerHTML=STOK_DATA.groups.map(function(g,gi){
+    var grupTampil = STOK_DATA.groups.map(function(g){
+    return Object.assign({}, g, { rows: g.rows.filter(function(r){ return r.berat > 0; }) });
+  }).filter(function(g){ return g.rows.length > 0; });
+  list.innerHTML=grupTampil.map(function(g,gi){
     return '<div class="stk-card" data-gi="'+gi+'">'+
       '<button class="stk-head" onclick="stokToggle(this,'+gi+')">'+
         '<span><div class="nm">'+esc(g.ukuran)+'</div><div class="meta">'+g.rows.length+' Roll - klik untuk lihat</div></span>'+
